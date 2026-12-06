@@ -119,14 +119,14 @@ if df.empty:
     st.stop()
 
 if only_alert:
-    df = df[df["alert"] != "정상"].reset_index(drop=True)
+    df = df[df["alert"] != "-"].reset_index(drop=True)
 
 def red(s, b):
     if b:
         return f'<span style="color:#c5221f;font-weight:bold;">{s}</span>'
     return f'<span style="color:#202124;">{s}</span>'
 
-headers = ["시간", "공항코드", "구분", "윈드", "시정", "RVR", "실링", "현천", "구름", "온도", "기압", "TREND", "RMK", "경고내용"]
+headers = ["시간", "공항", "M/S", "풍향풍속", "시정", "RVR", "운고", "현천", "구름", "온도", "기압", "TREND", "RMK", "경고"]
 rows = []
 for _, r in df.iterrows():
     t_str = r["report_dt"].strftime("%Y-%m-%d %H:%M") if pd.notna(r["report_dt"]) else str(r["reportTime"])
@@ -146,7 +146,7 @@ for _, r in df.iterrows():
         r["qnh"] or "-",
         r["trend"] or "-",
         r["rmk"] or "-",
-        red(r["alert"], r["alert"] != "정상"),
+        red(r["alert"], r["alert"] != "-"),
     ]
     rows.append("<tr>" + "".join(f"<td>{v}</td>" for v in vals) + "</tr>")
 
