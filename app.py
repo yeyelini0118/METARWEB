@@ -102,7 +102,7 @@ def load_metar(ids_str: str) -> pd.DataFrame:
             out.append("수직시정(VV) 관측")
         if r["wx_bad"]:
             out.append(f"현천 {r['wx']}")
-        return " / ".join(out) if out else "정상"
+        return " / ".join(out) if out else "-"
 
     df["alert"] = df.apply(alert_msg, axis=1)
     return df
